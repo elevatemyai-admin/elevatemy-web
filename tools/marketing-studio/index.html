@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elevate Marketing Studio | elevatemy.ai</title>
+<meta name="description" content="A marketing command center inside GoHighLevel. Every campaign, email, page, form, workflow and post in one place, with owners, approvals and a map of how it all connects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #1B3A6B; --navy-light: #2A4E8C;
+    --teal: #00A99D; --teal-light: #5BC8C0; --teal-pale: #E1F5F4;
+    --amber: #C4773B; --cream: #F8F6F2; --cream-dark: #EDE9E1;
+    --sand: #8B7355; --white: #ffffff;
+    --text-dark: #1a1a1a; --text-muted: #5a5a5a; --border: #ddd9d0;
+    --radius: 12px; --radius-sm: 8px; --radius-lg: 20px;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; background: var(--cream); color: var(--text-dark); line-height: 1.6; font-size: 16px; }
+
+  nav { background: var(--white); border-bottom: 1px solid var(--border); padding: 0 2rem; height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; position: sticky; top: 0; z-index: 100; }
+  .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .nav-logo-icon { width: 36px; height: 36px; background: var(--navy); border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 8px; }
+  .nav-logo-icon span { display: block; height: 3px; border-radius: 2px; background: var(--teal); }
+  .nav-logo-icon span:nth-child(2) { width: 14px; background: var(--teal-light); }
+  .nav-logo-icon span:nth-child(1), .nav-logo-icon span:nth-child(3) { width: 20px; }
+  .wordmark { font-family: 'Bricolage Grotesque', Georgia, serif; font-size: 20px; font-weight: 700; letter-spacing: -0.03em; line-height: 1; }
+  .wordmark .elevate { color: var(--navy); } .wordmark .my { color: var(--teal); }
+  .wordmark .dot { color: var(--amber); font-weight: 300; font-family: 'Inter', sans-serif; }
+  .wordmark .ai { color: var(--navy); font-family: 'JetBrains Mono', monospace; font-weight: 400; font-size: 18px; }
+  .nav-right { display: flex; align-items: center; gap: 1.25rem; }
+  .nav-link { font-size: 14px; font-weight: 500; color: var(--text-muted); text-decoration: none; }
+  .nav-link:hover { color: var(--navy); }
+  .nav-cta { background: var(--navy); color: var(--white); padding: 9px 20px; border-radius: var(--radius-sm); font-size: 14px; font-weight: 500; text-decoration: none; white-space: nowrap; }
+  .nav-cta:hover { background: var(--navy-light); }
+
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 1.5rem; }
+  .eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--teal); font-weight: 600; margin-bottom: 0.75rem; }
+  h1 { font-family: 'Bricolage Grotesque', Georgia, serif; font-size: 2.6rem; line-height: 1.1; font-weight: 700; color: var(--navy); letter-spacing: -0.02em; margin-bottom: 1rem; }
+  h2 { font-family: 'Bricolage Grotesque', Georgia, serif; font-size: 1.7rem; font-weight: 700; color: var(--navy); letter-spacing: -0.01em; margin-bottom: 0.6rem; }
+  .section { padding: 3.5rem 0 0; scroll-margin-top: 90px; }
+  .section-lede { color: var(--text-muted); max-width: 620px; margin-bottom: 1.75rem; font-size: 15.5px; }
+
+  .hero { padding: 3.5rem 0 1rem; }
+  .hero .lede { color: var(--text-muted); font-size: 17px; max-width: 640px; margin-bottom: 1.75rem; }
+  .btn-row { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 13px 26px; border-radius: var(--radius-sm); font-size: 15px; font-weight: 600; text-decoration: none; font-family: 'Inter', sans-serif; transition: background .15s, border-color .15s; }
+  .btn-teal { background: var(--teal); color: var(--white); }
+  .btn-teal:hover { background: #009590; }
+  .btn-outline { border: 1.5px solid var(--navy); color: var(--navy); background: transparent; }
+  .btn-outline:hover { background: var(--cream-dark); }
+
+  .value-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.1rem; }
+  .vcard { background: var(--white); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 1.4rem 1.5rem; }
+  .vcard.accent { border-color: var(--teal); box-shadow: 0 4px 14px rgba(0,169,157,0.1); }
+  .vtag { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; color: var(--teal); margin-bottom: 4px; }
+  .vcard h3 { font-family: 'Bricolage Grotesque', Georgia, serif; font-size: 1.25rem; color: var(--navy); margin-bottom: 0.7rem; }
+  .vcard ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  .vcard li { display: flex; gap: 10px; font-size: 14.5px; color: var(--text-dark); line-height: 1.5; }
+  .tick { width: 18px; height: 18px; border-radius: 50%; background: var(--teal-pale); color: var(--teal); font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 3px; }
+
+  .what-card { background: var(--white); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 1.6rem 1.7rem; }
+  .what-card p { font-size: 15.5px; margin-bottom: 1rem; }
+  .pills { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pill { background: var(--teal-pale); color: var(--navy); font-size: 13px; font-weight: 600; padding: 6px 14px; border-radius: 20px; }
+
+  .feat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.1rem; }
+  .fcard { background: var(--white); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 1.2rem 1.3rem; }
+  .fcard:hover { box-shadow: 0 6px 18px rgba(27,58,107,0.09); }
+  .fcard .num { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--teal); font-weight: 600; margin-bottom: 4px; }
+  .fcard h3 { font-family: 'Bricolage Grotesque', Georgia, serif; font-size: 1.1rem; color: var(--navy); margin-bottom: 0.4rem; }
+  .fcard p { font-size: 14px; color: var(--text-muted); line-height: 1.55; }
+
+  .compare-wrap { overflow-x: auto; background: var(--white); border: 1.5px solid var(--border); border-radius: var(--radius); }
+  table.compare { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 720px; }
+  table.compare th { padding: 14px 16px; background: var(--cream-dark); color: var(--navy); font-weight: 700; text-align: left; border-bottom: 1.5px solid var(--border); vertical-align: bottom; }
+  table.compare th.hl { background: var(--teal); color: var(--white); }
+  table.compare td { padding: 14px 16px; border-bottom: 1px solid var(--border); color: var(--text-muted); vertical-align: top; line-height: 1.5; }
+  table.compare td:first-child { color: var(--navy); font-weight: 600; width: 19%; }
+  table.compare td.hl { background: var(--teal-pale); color: var(--text-dark); }
+  table.compare tr:last-child td { border-bottom: none; }
+  .mark { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; padding: 2px 8px; border-radius: 10px; margin-bottom: 6px; }
+  .mark.no { background: #F6E3E3; color: #A14545; }
+  .mark.part { background: #FBEBDD; color: var(--amber); }
+  .mark.yes { background: var(--teal); color: var(--white); }
+  .compare-note { font-size: 13px; color: var(--sand); margin-top: 0.8rem; }
+
+  .why-card { background: var(--navy); color: var(--white); border-radius: var(--radius-lg); padding: 2.2rem 2.2rem; }
+  .why-card h2 { color: var(--white); }
+  .why-card p { color: rgba(255,255,255,0.85); font-size: 15.5px; margin-bottom: 1rem; max-width: 720px; }
+  .why-card .big { font-family: 'Bricolage Grotesque', Georgia, serif; font-size: 1.3rem; color: var(--teal-light); margin-bottom: 1rem; }
+  .why-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin-top: 0.5rem; }
+  .why-list li { background: rgba(255,255,255,0.08); border-radius: var(--radius-sm); padding: 12px 14px; font-size: 14px; color: rgba(255,255,255,0.92); line-height: 1.5; }
+
+  .next-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.1rem; }
+  .ncard { background: var(--white); border: 1.5px dashed var(--border); border-radius: var(--radius); padding: 1.2rem 1.3rem; }
+  .ncard .soon { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--amber); font-weight: 600; margin-bottom: 4px; }
+  .ncard h3 { font-family: 'Bricolage Grotesque', Georgia, serif; font-size: 1.1rem; color: var(--navy); margin-bottom: 0.4rem; }
+  .ncard p { font-size: 14px; color: var(--text-muted); }
+
+  .cta-band { background: var(--navy); color: var(--white); padding: 4rem 1.5rem; text-align: center; margin-top: 4rem; }
+  .cta-band h2 { color: var(--white); font-size: 2rem; margin-bottom: 0.8rem; }
+  .cta-band p { color: rgba(255,255,255,0.75); max-width: 480px; margin: 0 auto 1.8rem; }
+  .cta-band .btn-teal { padding: 14px 36px; }
+
+  footer { text-align: center; padding: 2.2rem 1.5rem; color: var(--sand); font-size: 13px; background: var(--white); border-top: 1px solid var(--border); }
+  footer a { color: var(--teal); text-decoration: none; }
+  footer .wordmark { margin-bottom: 8px; font-size: 17px; display: inline-block; }
+
+  @media (max-width: 640px) {
+    nav { padding: 0 1.1rem; }
+    .nav-link { display: none; }
+    h1 { font-size: 2rem; }
+    .why-card { padding: 1.6rem 1.3rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="/tools/">
+    <div class="nav-logo-icon"><span style="width:20px"></span><span></span><span style="width:20px"></span></div>
+    <div class="wordmark"><span class="elevate">elevate</span><span class="my">my</span><span class="dot">.</span><span class="ai">ai</span></div>
+  </a>
+  <div class="nav-right">
+    <a class="nav-link" href="/tools/">All tools</a>
+    <a class="nav-cta" href="mailto:tracy@elevatemy.ai?subject=Marketing%20Studio%20walkthrough">Book a walkthrough</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="eyebrow">Elevate Marketing Studio</div>
+    <h1>Your marketing, in one place, inside GoHighLevel.</h1>
+    <p class="lede">Stop hunting for the email, the page or the form. The Marketing Studio gathers every campaign, email, funnel page, form, survey, workflow and social post in one view, with an owner, a date and an approval on each one. Less time looking. Fewer balls dropped.</p>
+    <div class="btn-row">
+      <a class="btn btn-teal" href="mailto:tracy@elevatemy.ai?subject=Marketing%20Studio%20walkthrough">Book a walkthrough</a>
+      <a class="btn btn-outline" href="#compare">See how it compares</a>
+    </div>
+  </header>
+
+  <section class="section" id="value">
+    <div class="eyebrow">Why it matters</div>
+    <h2>Time back, and nothing slips through.</h2>
+    <p class="section-lede">Most marketing problems are not about ideas. They are about not knowing what exists, who has it, and whether it is approved.</p>
+    <div class="value-grid">
+      <div class="vcard accent">
+        <div class="vtag">Time saved</div>
+        <h3>Stop searching and re-listing</h3>
+        <ul>
+          <li><span class="tick">✓</span>The inventory builds itself. No spreadsheet to keep current by hand.</li>
+          <li><span class="tick">✓</span>Every card has a button into HighLevel's visual builder, so edits start in one click.</li>
+          <li><span class="tick">✓</span>A new client is an install and a short setup, not a rebuild.</li>
+        </ul>
+      </div>
+      <div class="vcard accent">
+        <div class="vtag">Fewer dropped balls</div>
+        <h3>Every piece has an owner and a status</h3>
+        <ul>
+          <li><span class="tick">✓</span>Owners, due dates and approvals sit on the card, with history.</li>
+          <li><span class="tick">✓</span>Email notifications and a one-click link bring people straight to what needs them.</li>
+          <li><span class="tick">✓</span>The audit flags broken links, placeholders, duplicates and status mismatches.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="what">
+    <div class="eyebrow">What it is</div>
+    <h2>A marketing command center that lives in HighLevel.</h2>
+    <div class="what-card">
+      <p>The Marketing Studio is a private Marketplace app inside GoHighLevel. It puts every campaign, email, funnel page, form, survey, workflow and social post for a client in one place, with owners, dates, approvals and a map of how the pieces connect.</p>
+      <div class="pills">
+        <span class="pill">Private Marketplace app</span>
+        <span class="pill">Installed per sub-account</span>
+        <span class="pill">Brand, rules and views kept separate for each client</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="does">
+    <div class="eyebrow">What it does</div>
+    <h2>Eight things you stop doing by hand.</h2>
+    <p class="section-lede">Each one replaces a chore or a guess.</p>
+    <div class="feat-grid">
+      <div class="fcard"><div class="num">01</div><h3>Builds your inventory automatically</h3><p>When you open it, it scans the account and makes a card for every asset, filed into the right campaign.</p></div>
+      <div class="fcard"><div class="num">02</div><h3>A canvas for every campaign</h3><p>Lines show what leads to what. Email previews appear right on the cards.</p></div>
+      <div class="fcard"><div class="num">03</div><h3>No-code editing</h3><p>Every card has a button that opens HighLevel's visual builder. Emails are built in the Design editor.</p></div>
+      <div class="fcard"><div class="num">04</div><h3>Approvals and tasks</h3><p>Ask, approve or send back, with history. Tasks carry due dates, with email notifications and a one-click link back.</p></div>
+      <div class="fcard"><div class="num">05</div><h3>A private client link</h3><p>A read-only link for each campaign. No login needed, and you can turn it off any time.</p></div>
+      <div class="fcard"><div class="num">06</div><h3>An audit that checks the details</h3><p>Finds broken links, placeholders, duplicates and status mismatches before they reach anyone.</p></div>
+      <div class="fcard"><div class="num">07</div><h3>Search and a calendar</h3><p>Search across campaigns, assets, copy and to-dos. See what is going out and when.</p></div>
+      <div class="fcard"><div class="num">08</div><h3>Bring in past social posts</h3><p>Guided setup steps for LinkedIn, Facebook, Instagram, YouTube, TikTok, Pinterest and Google Business.</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="compare">
+    <div class="eyebrow">The comparison</div>
+    <h2>Three ways to run your marketing.</h2>
+    <p class="section-lede">A CRM with a spreadsheet, GoHighLevel on its own, or GoHighLevel with the Marketing Studio on top.</p>
+    <div class="compare-wrap">
+      <table class="compare">
+        <thead>
+          <tr>
+            <th></th>
+            <th>CRM plus a spreadsheet</th>
+            <th>GoHighLevel alone</th>
+            <th class="hl">GoHighLevel plus Marketing Studio</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Inventory of what exists</td>
+            <td><span class="mark no">By hand</span><br>Someone types it in and has to keep it current.</td>
+            <td><span class="mark part">Scattered</span><br>Emails, pages, forms and workflows each sit in their own area.</td>
+            <td class="hl"><span class="mark yes">Automatic</span><br>Scans the account and makes a card for every asset, filed into its campaign.</td>
+          </tr>
+          <tr>
+            <td>Campaign view</td>
+            <td><span class="mark no">Rows and tabs</span><br>Hard to see how pieces connect.</td>
+            <td><span class="mark part">Piece by piece</span><br>No single map of what leads to what.</td>
+            <td class="hl"><span class="mark yes">Canvas</span><br>One canvas per campaign, with lines between pieces and email previews on the cards.</td>
+          </tr>
+          <tr>
+            <td>Approvals and owners</td>
+            <td><span class="mark no">In chat and email</span><br>A status column that depends on people updating it.</td>
+            <td><span class="mark part">Outside the tool</span><br>Usually handled in messages and memory.</td>
+            <td class="hl"><span class="mark yes">Built in</span><br>Ask, approve, send back, with history. Tasks with due dates and email notices.</td>
+          </tr>
+          <tr>
+            <td>Client visibility</td>
+            <td><span class="mark no">Share the sheet</span><br>Or send screenshots and updates.</td>
+            <td><span class="mark part">Needs a login</span><br>Clients have to be given access to the account.</td>
+            <td class="hl"><span class="mark yes">Private link</span><br>Read-only per campaign, no login, and you can turn it off.</td>
+          </tr>
+          <tr>
+            <td>Editing without code</td>
+            <td><span class="mark no">Separate tools</span><br>The sheet tracks work. It does not edit it.</td>
+            <td><span class="mark yes">Yes</span><br>Visual builders for emails, pages and forms.</td>
+            <td class="hl"><span class="mark yes">One click away</span><br>Every card opens the right HighLevel builder. Emails are built in the Design editor.</td>
+          </tr>
+          <tr>
+            <td>New client setup</td>
+            <td><span class="mark no">Rebuild it</span><br>A new sheet and a new list of everything.</td>
+            <td><span class="mark part">Start from scratch</span><br>Set up and organize each piece again.</td>
+            <td class="hl"><span class="mark yes">Install and set up</span><br>Install on the sub-account and run a short setup. Brand, rules and views stay separate.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="compare-note">The Marketing Studio works on top of GoHighLevel. It does not replace it.</p>
+  </section>
+
+  <section class="section" id="why">
+    <div class="why-card">
+      <div class="eyebrow" style="color:var(--teal-light)">Why we built it</div>
+      <h2>We took the time so you don't have to.</h2>
+      <p class="big">You install it, run a short setup, and it is ready.</p>
+      <p>Getting a clear, working view of your marketing inside GoHighLevel meant solving the awkward parts that most teams never get to. We tested every feature on real accounts before it reached yours.</p>
+      <ul class="why-list">
+        <li>Finding every email, page, form and workflow automatically</li>
+        <li>Keeping each client's brand and rules separate</li>
+        <li>Making sure anything can be edited without code</li>
+        <li>Testing every feature on real accounts first</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="next">
+    <div class="eyebrow">What is coming next</div>
+    <h2>More to see on every card.</h2>
+    <p class="section-lede">These are on the way. They are not in the Studio yet.</p>
+    <div class="next-grid">
+      <div class="ncard"><div class="soon">Coming</div><h3>Performance numbers</h3><p>Results on each card and in dashboards, so you can see what is working without leaving the Studio.</p></div>
+      <div class="ncard"><div class="soon">Coming</div><h3>Assistants for your workflow notes</h3><p>Assistants that keep your workflow notes up to date for you.</p></div>
+      <div class="ncard"><div class="soon">Guided setup</div><h3>Past social posts</h3><p>Your past posts come in through a quick guided setup for each platform.</p></div>
+    </div>
+  </section>
+
+</div>
+
+<div class="cta-band">
+  <h2>Want to see it on a real account?</h2>
+  <p>We will walk you through the Marketing Studio and show how it would fit your marketing.</p>
+  <a class="btn btn-teal" href="mailto:tracy@elevatemy.ai?subject=Marketing%20Studio%20walkthrough">Book a walkthrough →</a>
+</div>
+
+<footer>
+  <div class="wordmark"><span class="elevate">elevate</span><span class="my">my</span><span class="dot">.</span><span class="ai">ai</span></div>
+  <p>© 2026 elevatemy.ai · AI Solutions for Growing Businesses</p>
+  <p>Questions? Email <a href="mailto:tracy@elevatemy.ai">tracy@elevatemy.ai</a></p>
+</footer>
+
+</body>
+</html>
